@@ -717,6 +717,8 @@ footer a:hover{border-color:var(--ink)}
 
     <p class="subline rise d2">the group chat has been dead since the call before this one started — school came back the same week. <span id="gc-dead" data-start="1787998260">...</span> of it now: messages still land in there, just in bursts, with long quiet stretches in between.</p>
 
+    <p class="subline rise d2">the call itself had a proper burst on <span class="local-time" data-at="1797620400" data-fmt="date">...</span>: active from somewhere between <span class="local-time" data-at="1797620400">...</span> and <span class="local-time" data-at="1797624000">...</span> all the way to <span class="local-time" data-at="1797631200">...</span>.</p>
+
     <h1 class="rise d3">the people <em>keeping it alive</em></h1>
 
     <p class="lede rise d4">seven of us sit in one discord call that refuses to end. somebody is always recording it, somebody cuts it down, and the update videos go on youtube so you do not have to live in the vc yourself.</p>
@@ -1072,6 +1074,14 @@ var CLIPS = {"brett":{"dur":12.59,"peaks":[1.0,0.702,0.648,0.525,0.478,0.0,0.458
 
   document.getElementById("restart").textContent =
     start.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+
+  /* fixed moments, shown in the viewer's own timezone */
+  document.querySelectorAll(".local-time").forEach(function(span){
+    var at = new Date(Number(span.dataset.at) * 1000);
+    span.textContent = span.dataset.fmt === "date"
+      ? at.toLocaleDateString([], { month: "long", day: "numeric" })
+      : at.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  });
 
   document.querySelectorAll(".old-timer").forEach(function(span){
     span.textContent = fmt(
