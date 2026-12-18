@@ -149,11 +149,62 @@ body{
   transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease!important;
 }
 
+.notice{
+  margin-top:22px;
+  max-width:60ch;
+  padding:9px 14px;
+  border-left:3px solid var(--blurple);
+  border-radius:0 8px 8px 0;
+  background:var(--job-bg);
+  font-size:.88rem;
+  color:var(--ink);
+}
+
+/* the live call block: timer up top, then a short ledger of what happened */
+.callblock{
+  margin-top:clamp(48px,9vh,88px);
+  padding-top:clamp(22px,4vh,34px);
+  border-top:1px solid var(--husk);
+}
+
 .callout{
-  margin-top:clamp(30px,6vh,54px);
   font-size:clamp(.95rem,2.4vw,1.15rem);
   color:var(--ink-soft);
 }
+
+.log{margin-top:clamp(24px,4vh,36px);max-width:780px}
+
+.log-row{
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:6px 22px;
+  padding:13px 0;
+  border-top:1px solid var(--line);
+}
+
+.log-row:last-child{border-bottom:1px solid var(--line)}
+
+.log dt{
+  padding-top:3px;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+
+.log dd{font-size:.96rem;color:var(--ink-soft);max-width:62ch}
+
+.log dd strong{
+  font-family:"IBM Plex Mono",monospace;
+  font-weight:600;
+  font-size:.92em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+.log a,.blurb a:not(.bday-link){color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-vm)}
+.log a:hover,.blurb a:not(.bday-link):hover{text-decoration-color:currentColor}
 
 #timer{
   display:block;
@@ -333,7 +384,24 @@ h1 em{font-style:normal;color:var(--blurple)}
 
 .member.in{opacity:1;transform:none}
 
-.member:hover{border-color:var(--ink);box-shadow:0 10px 0 -4px var(--shadow-soft)}
+/* let the text column shrink instead of pushing the card past the screen */
+.member > div{min-width:0}
+.name{overflow-wrap:anywhere}
+
+.member:hover{border-color:var(--ink)}
+
+/* two columns of cards on wide screens; lamp's card runs the full width */
+@media (min-width:880px){
+  .roster{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:stretch}
+  .roster > :not(.member){grid-column:1/-1}
+  .roster .hovertoggle{justify-self:start}
+  .roster .member{grid-template-columns:68px 1fr;gap:18px;padding:22px 20px}
+  .roster .member .av{width:64px;height:64px;font-size:1.4rem}
+  .roster .member .name{font-size:1.4rem}
+  .roster .member.lead{grid-column:1/-1;grid-template-columns:96px 1fr;gap:24px;padding:26px 22px}
+  .roster .member.lead .av{width:86px;height:86px}
+  .roster .member.lead .name{font-size:1.65rem}
+}
 
 .av{
   position:relative;
@@ -655,6 +723,11 @@ footer a:hover{border-color:var(--ink)}
   .av{width:58px;height:58px;font-size:1.35rem}
   .name{font-size:1.35rem}
   .vm{max-width:none}
+  /* the ring on the avatar already says who is talking; the label would just wrap into an empty line */
+  .speaknow{display:none}
+  .wave{gap:1px}
+  .wave i{min-width:1px}
+  .log-row{grid-template-columns:1fr;padding:11px 0}
   /* the eyebrow row is tight here, so the switch keeps just its icon */
   .themetoggle{padding:6px 9px}
   .themetoggle .tlabel{display:none}
@@ -703,31 +776,49 @@ footer a:hover{border-color:var(--ink)}
       </button>
     </p>
 
-    <p class="subline rise d1">heads up: most of the voice messages on this page are clipped from the update videos, not recorded fresh.</p>
+    <p class="notice rise d1">heads up: most of the voice messages on this page are clipped from the update videos, not recorded fresh.</p>
 
-    <p class="callout rise d1">the call has been running for</p>
-    <span id="timer" class="rise d1" data-start="1789482300">...</span>
-    <p class="subline rise d1">the last call made it <span class="old-timer" data-start="1787998260" data-end="1789481700">...</span> before this one, and the one before that made it <span class="old-timer" data-start="1785951000" data-end="1787998260">...</span>.</p>
+    <h1 class="rise d1">the people <em>keeping it alive</em></h1>
 
-    <div class="metaline rise d2">
-      <span class="livetag"><span class="dot"></span> still connected</span>
-      <span id="tz"></span>
-      <span>nobody hang up</span>
-    </div>
+    <p class="lede rise d2">fourteen accounts (a few of them alts) sit in one discord call that refuses to end. somebody is always recording it, somebody cuts it down, and the update videos go on youtube so you do not have to live in the vc yourself.</p>
 
-    <p class="subline rise d2">the old call ended again, this time because discord went down for 10 minutes (<a href="https://files.sillycat.cloud/Screenshot%202026-09-15%20164405.png" target="_blank" rel="noopener">status page screenshot</a>), so the call restarted on <span id="restart">...</span>. the call before that one ended the boring way: nobody was left in it.</p>
-
-    <p class="subline rise d2">the group chat has been dead since the call before this one started — school came back the same week. <span id="gc-dead" data-start="1787998260">...</span> of it now: messages still land in there, just in bursts, with long quiet stretches in between.</p>
-
-    <p class="subline rise d2">the call itself had a proper burst on <span class="local-time" data-at="1797620400" data-fmt="date">...</span>: active from somewhere between <span class="local-time" data-at="1797620400">...</span> and <span class="local-time" data-at="1797624000">...</span> all the way to <span class="local-time" data-at="1797631200">...</span>.</p>
-
-    <h1 class="rise d3">the people <em>keeping it alive</em></h1>
-
-    <p class="lede rise d4">seven of us sit in one discord call that refuses to end. somebody is always recording it, somebody cuts it down, and the update videos go on youtube so you do not have to live in the vc yourself.</p>
-
-    <div class="actions rise d5">
+    <div class="actions rise d2">
       <a class="btn solid" href="https://www.youtube.com/@longestdiscordcall-revived" target="_blank" rel="noopener">watch the updates <span class="arw">→</span></a>
       <a class="btn" href="https://ldc-revived.lamps-dev.dev" target="_blank" rel="noopener">open the live timer <span class="arw">→</span></a>
+    </div>
+
+    <div class="callblock rise d3">
+      <p class="callout">the call has been running for</p>
+      <span id="timer" data-start="1789482300">...</span>
+
+      <div class="metaline">
+        <span class="livetag"><span class="dot"></span> still connected</span>
+        <span id="tz"></span>
+        <span>nobody hang up</span>
+      </div>
+
+      <dl class="log">
+        <div class="log-row">
+          <dt>this call</dt>
+          <dd>restarted on <span id="restart">...</span> after discord went down for 10 minutes and took the old one with it (<a href="https://files.sillycat.cloud/Screenshot%202026-09-15%20164405.png" target="_blank" rel="noopener">status page screenshot</a>).</dd>
+        </div>
+        <div class="log-row">
+          <dt>last call</dt>
+          <dd>made it <strong class="old-timer" data-start="1787998260" data-end="1789481700">...</strong>, until that discord outage.</dd>
+        </div>
+        <div class="log-row">
+          <dt>the one before</dt>
+          <dd>made it <strong class="old-timer" data-start="1785951000" data-end="1787998260">...</strong>, then ended the boring way: nobody was left in it.</dd>
+        </div>
+        <div class="log-row">
+          <dt>group chat</dt>
+          <dd>dead for <strong id="gc-dead" data-start="1787998260">...</strong>, ever since school came back the week the call before this one started. messages still land in there, just in bursts, with long quiet stretches in between.</dd>
+        </div>
+        <div class="log-row">
+          <dt class="local-time" data-at="1797620400" data-fmt="date">...</dt>
+          <dd>a proper burst: active from somewhere between <span class="local-time" data-at="1797620400">...</span> and <span class="local-time" data-at="1797624000">...</span> all the way to <span class="local-time" data-at="1797631200">...</span>.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -737,14 +828,14 @@ footer a:hover{border-color:var(--ink)}
       <span class="count">13 connected</span>
     </div>
 
-    <p class="note">almost everyone here has the keys to the youtube channel. discord usernames stay off this page, that was the deal. hit play on a card if someone left a voice message. heads up: this whole page is vibecoded.</p>
+    <p class="note">most of the regulars here have the keys to the youtube channel. discord usernames stay off this page, that was the deal. hit play on a card if someone left a voice message. heads up: this whole page is vibecoded.</p>
 
     <button class="hovertoggle" type="button" aria-pressed="false">
       <span class="track"></span>
       hover to play <span class="state">off</span>
     </button>
 
-    <article class="member">
+    <article class="member lead">
       <div class="av" style="background:#8a6a3a"><img src="../team/src/lampyt.webp" alt="LampYT" loading="lazy"></div>
       <div>
         <div class="top">
@@ -753,7 +844,7 @@ footer a:hover{border-color:var(--ink)}
           <span class="job">everything, basically</span>
           <span class="speaknow"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg> speaking</span>
         </div>
-        <p class="blurb">Thumbnails, most of the update videos, and the voice you hear over them. Also records a big chunk of the call, because someone has to. Gets a year older every September 23rd (<a class="bday-link" href="#bday">lamp's birthday</a>).</p>
+        <p class="blurb">thumbnails, most of the update videos, and the voice you hear over them. also records a big chunk of the call, because someone has to. gets a year older every September 23rd (<a class="bday-link" href="#bday">lamp's birthday</a>).</p>
         <div class="chips">
           <span class="chip">thumbnails</span>
           <span class="chip">editing</span>
@@ -770,11 +861,11 @@ footer a:hover{border-color:var(--ink)}
         <div class="top">
           <span class="name">Brett</span>
           <span class="alias">beet</span>
-          <span class="job">recording</span>
-          <span class="status">nuc still down</span>
+          <span class="job">used to record</span>
+          <span class="status">nuc never fixed</span>
           <span class="speaknow"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg> speaking</span>
         </div>
-        <p class="blurb">Records almost the entire thing. If there is footage of LDC Revived, odds are Brett had the capture running (However his <a href="https://en.wikipedia.org/wiki/Next_Unit_of_Computing">NUC</a> crashed at one point, where he records to his NAS). Then he lost the NUC's power supply right before school started. The replacement landed somewhere around the 3rd to the 6th, he said he would swap it in on the 10th, and as of the 12th it is still sitting there.</p>
+        <p class="blurb">recorded almost the entire thing for a long stretch. if there is older footage of LDC Revived, odds are Brett had the capture running, recording to his NAS from his <a href="https://en.wikipedia.org/wiki/Next_Unit_of_Computing" target="_blank" rel="noopener">NUC</a>. then the NUC lost its power supply right before school started, kept crashing after that, and he never ended up fixing it.</p>
         <div class="chips">
           <span class="chip">recording</span>
           <span class="chip">the archive</span>
@@ -797,7 +888,6 @@ footer a:hover{border-color:var(--ink)}
         <div class="top">
           <span class="name">Wietse</span>
           <span class="job">24/7 uptime</span>
-          <span class="status" data-until="1788022800" title="back after 7pm">Currently inactive</span>
           <span class="speaknow"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg> speaking</span>
         </div>
         <p class="blurb">runs a discord account off his server pc around the clock so it can never drop out of the call. that one is an alt, his main stays free for normal calls. the real him has been scarce lately though: school means he only drops in every so often, mostly on weekends.</p>
@@ -915,10 +1005,9 @@ footer a:hover{border-color:var(--ink)}
           <span class="name">ichim8</span>
           <span class="job">nuc stand-in</span>
           <span class="fresh" data-joined="1789216200">...</span>
-          <span class="status">maybe temporary</span>
           <span class="speaknow"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg> speaking</span>
         </div>
-        <p class="blurb">walked in at half two one afternoon to cover while Brett's NUC is still a paperweight, so this might be a short stay — depends entirely on that power supply. got handed the keys to the youtube channel too.</p>
+        <p class="blurb">walked in at half two one afternoon to cover while Brett's NUC was down, and got handed the keys to the youtube channel too. these days he rarely joins the call.</p>
         <div class="chips">
           <span class="chip">nuc stand-in</span>
           <span class="chip key">channel access</span>
@@ -927,11 +1016,11 @@ footer a:hover{border-color:var(--ink)}
     </article>
 
     <article class="member">
-      <div class="av" style="background:#fff"><img src="../team/src/th3.webp" alt="Th3" loading="lazy"></div>
+      <div class="av" style="background:#fff"><img src="../team/src/th3.webp" alt="HackerOnTheInternet" loading="lazy"></div>
       <div>
         <div class="top">
-          <span class="name">Th3ou1d3x</span>
-          <span class="alias">Th3 (pronounced The out dex)</span>
+          <span class="name">HackerOnTheInternet</span>
+          <span class="alias">Th3ou1d3x, aka Th3 (pronounced The out dex)</span>
           <span class="job">back in</span>
           <span class="fresh" data-joined="1797344400" data-verb="came back">...</span>
           <span class="speaknow"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg> speaking</span>
@@ -941,7 +1030,7 @@ footer a:hover{border-color:var(--ink)}
           <span class="chip">returning</span>
         </div>
         <div class="vm" data-clip="th3">
-          <button class="vmbtn" type="button" aria-label="play voice message from Th3ou1d3x">
+          <button class="vmbtn" type="button" aria-label="play voice message from HackerOnTheInternet">
             <svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             <svg class="ico-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
           </button>
@@ -1013,11 +1102,11 @@ footer a:hover{border-color:var(--ink)}
       <div>
         <div class="top">
           <span class="name">Cutesy</span>
-          <span class="job">Disconnected/Left</span>
+          <span class="job">disconnected</span>
         </div>
-        <p class="blurb">Here from the very beginning. Left over drama that had nothing to do with the rest of us. No beef on this end.</p>
+        <p class="blurb">here from the very beginning. left over drama that had nothing to do with the rest of us. no beef on this end.</p>
         <div class="chips">
-          <span class="chip">Day Three</span>
+          <span class="chip">day three</span>
         </div>
       </div>
     </article>
@@ -1136,21 +1225,7 @@ var CLIPS = {"brett":{"dur":12.59,"peaks":[1.0,0.702,0.648,0.525,0.478,0.0,0.458
   tick();
   setInterval(tick, 1000);
 
-  /* wietse is out until 7pm tonight; the badge clears itself at that instant */
-  var away = document.querySelector(".status[data-until]");
-  if (away){
-    var awayUntil = Number(away.dataset.until) * 1000;
-    var checkAway = function(){
-      if (Date.now() >= awayUntil){
-        away.parentNode.removeChild(away);
-        clearInterval(awayTimer);
-      }
-    };
-    var awayTimer = setInterval(checkAway, 30000);
-    checkAway();
-  }
-
-  /* how long the newest member has been in the call */
+  /* how long each recent arrival has been in the call */
   var joinedEls = document.querySelectorAll(".fresh[data-joined]");
   if (joinedEls.length){
     var tickJoined = function(){
