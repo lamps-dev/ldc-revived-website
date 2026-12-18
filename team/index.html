@@ -687,6 +687,124 @@ html.bday-final main{will-change:transform}
 
 .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
 
+/* ---------- cozy mode (easter egg: three theme clicks inside three seconds) ---------- */
+
+.hero{position:relative}
+
+html.cozy[data-theme="dark"]{--grain-opacity:.2}
+
+.cozyglow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:97;
+  opacity:0;
+  transition:opacity 1.4s ease;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(255,176,96,.14),transparent 55%),
+    radial-gradient(ellipse at 8% 100%,rgba(255,140,60,.08),transparent 60%);
+}
+
+html.cozy .cozyglow{opacity:1}
+
+.cozywin{margin:26px 0 0;width:min(100%,300px)}
+.cozywin[hidden]{display:none}
+.cozywin.show{animation:cozyin 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cozyin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (min-width:1000px){
+  .cozywin{position:absolute;top:118px;right:0;margin:0;width:280px}
+}
+
+.cozywin .frame{
+  position:relative;
+  aspect-ratio:4/5;
+  border:12px solid #4a321d;
+  border-radius:6px 6px 2px 2px;
+  background:#070b1f;
+  box-shadow:inset 0 0 0 2px #2c1d10,0 22px 44px -14px rgba(0,0,0,.7);
+  overflow:hidden;
+}
+
+.cozywin canvas{display:block;width:100%;height:100%}
+
+/* the mullions and a faint sheen on the glass */
+.cozywin .frame::before,
+.cozywin .frame::after{content:"";position:absolute;background:#4a321d;box-shadow:0 0 0 1px #2c1d10}
+.cozywin .frame::before{top:0;bottom:0;left:50%;width:8px;margin-left:-4px}
+.cozywin .frame::after{left:0;right:0;top:44%;height:8px;margin-top:-4px}
+.cozywin .glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 38%)}
+
+.cozywin .sill{
+  height:14px;
+  margin:0 -16px;
+  border-radius:3px;
+  background:#5c3f24;
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.08);
+}
+
+.cozywin figcaption{
+  margin-top:14px;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:.74rem;
+  color:var(--ink-soft);
+}
+
+.cozywin .cw-time{font-size:1.1rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cozywin .cw-weather{text-align:right}
+
+.cozypanel{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:110;
+  width:270px;
+  padding:14px 16px 12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  box-shadow:0 16px 40px -16px rgba(0,0,0,.7);
+  font-size:.88rem;
+}
+
+.cozypanel[hidden]{display:none}
+
+.cozy-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cozy-head strong{font-weight:700;letter-spacing:-.01em}
+
+.cozy-exit{
+  font:inherit;
+  font-size:.78rem;
+  padding:4px 11px;
+  border:1px solid var(--husk);
+  border-radius:999px;
+  background:var(--well);
+  color:var(--ink-soft);
+  cursor:pointer;
+}
+
+.cozy-exit:hover{border-color:var(--ink);color:var(--ink)}
+
+.cozy-row{display:flex;align-items:center;gap:12px;padding:6px 0;color:var(--ink-soft)}
+.cozy-row input[type="range"]{flex:1;accent-color:#e0a060}
+.cozy-name{width:30px}
+.cozy-row input[type="checkbox"]{width:16px;height:16px;accent-color:#e0a060}
+
+.cozy-credit{margin-top:8px;font-size:.72rem;line-height:1.45;color:var(--ink-soft)}
+.cozy-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:640px){
+  .cozywin{width:min(100%,220px)}
+  .cozypanel{left:12px;right:12px;bottom:12px;width:auto;padding:12px 14px 10px}
+  .cozy-credit{font-size:.66rem}
+  /* room to scroll the footer out from under the panel */
+  html.cozy main{padding-bottom:250px}
+}
+
 /* ---------- footer ---------- */
 
 footer{
@@ -754,6 +872,18 @@ footer a:hover{border-color:var(--ink)}
 <body>
 
 <div class="grain" aria-hidden="true"></div>
+<div class="cozyglow" aria-hidden="true"></div>
+
+<aside class="cozypanel" id="cozypanel" aria-label="cozy mode" hidden>
+  <div class="cozy-head">
+    <strong>cozy mode</strong>
+    <button class="cozy-exit" type="button">leave</button>
+  </div>
+  <label class="cozy-row"><span class="cozy-name">lofi</span> <input id="cozy-lofi" type="range" min="0" max="100" value="50" aria-label="lofi music volume"></label>
+  <label class="cozy-row"><span class="cozy-name">rain</span> <input id="cozy-rain" type="range" min="0" max="100" value="60" aria-label="rain volume"></label>
+  <label class="cozy-row"><input id="cozy-purr" type="checkbox"> cat purring</label>
+  <p class="cozy-credit">rain recording by <a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener">alex36917</a> (CC BY), via <a href="https://github.com/rafaelmardojai/blanket" target="_blank" rel="noopener">Blanket</a>. the purr is <a href="https://commons.wikimedia.org/wiki/File:Purring_cat_bertie.ogg" target="_blank" rel="noopener">bertie</a> (public domain). the lofi beat is made live in your browser. weather from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>.</p>
+</aside>
 
 <main class="wrap">
 
@@ -775,6 +905,15 @@ footer a:hover{border-color:var(--ink)}
         <span class="tlabel">light</span>
       </button>
     </p>
+
+    <figure class="cozywin" id="cozywin" hidden>
+      <div class="frame" role="img" aria-label="the view outside">
+        <canvas></canvas>
+        <div class="glass"></div>
+      </div>
+      <div class="sill"></div>
+      <figcaption><span class="cw-time">...</span><span class="cw-weather">looking outside...</span></figcaption>
+    </figure>
 
     <p class="notice rise d1">heads up: most of the voice messages on this page are clipped from the update videos, not recorded fresh.</p>
 
@@ -1144,19 +1283,687 @@ var CLIPS = {"brett":{"dur":12.59,"peaks":[1.0,0.702,0.648,0.525,0.478,0.0,0.458
     paintTheme(root.dataset.theme === "dark" ? "dark" : "light");
 
     var settle;
-    themeBtn.addEventListener("click", function(){
-      var next = root.dataset.theme === "dark" ? "light" : "dark";
+    var softSwap = function(){
+      if (reduce) return;
+      root.classList.add("theming");
+      clearTimeout(settle);
+      settle = setTimeout(function(){ root.classList.remove("theming"); }, 320);
+    };
 
-      if (!reduce){
-        root.classList.add("theming");
-        clearTimeout(settle);
-        settle = setTimeout(function(){ root.classList.remove("theming"); }, 320);
+    /* three clicks inside three seconds tips the page into cozy mode */
+    var recentClicks = [];
+
+    themeBtn.addEventListener("click", function(){
+      if (cozy.on){
+        softSwap();
+        cozy.leave();
+        return;
       }
 
+      var now = Date.now();
+      recentClicks.push({ t: now, before: root.dataset.theme === "dark" ? "dark" : "light" });
+      recentClicks = recentClicks.filter(function(c){ return now - c.t <= 3000; });
+
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      softSwap();
       paintTheme(next);
       try{ localStorage.setItem("ldc-theme", next); }catch(e){}
+
+      if (recentClicks.length >= 3){
+        var original = recentClicks[0].before;
+        recentClicks = [];
+        cozy.enter(original);
+      }
     });
   }
+
+  /* ---------- cozy mode ---------- */
+
+  var cozy = (function(){
+    var api = { on: false };
+    var before = "light";
+
+    var win      = document.getElementById("cozywin");
+    var panel    = document.getElementById("cozypanel");
+    var canvas   = win.querySelector("canvas");
+    var frame    = win.querySelector(".frame");
+    var ctx      = canvas.getContext("2d");
+    var timeEl   = win.querySelector(".cw-time");
+    var wxEl     = win.querySelector(".cw-weather");
+    var rainIn   = document.getElementById("cozy-rain");
+    var purrIn   = document.getElementById("cozy-purr");
+
+    /* ----- sound ----- */
+
+    var actx = null, rainGain, purrGain, rainSrc = null, purrSrc = null;
+
+    var ensureAudio = function(){
+      if (actx) return true;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      actx = new AC();
+      rainGain = actx.createGain(); rainGain.gain.value = 0; rainGain.connect(actx.destination);
+      purrGain = actx.createGain(); purrGain.gain.value = 0; purrGain.connect(actx.destination);
+      return true;
+    };
+
+    var rampTo = function(gainNode, value, seconds){
+      var t = actx.currentTime;
+      gainNode.gain.cancelScheduledValues(t);
+      gainNode.gain.setValueAtTime(gainNode.gain.value, t);
+      gainNode.gain.linearRampToValueAtTime(value, t + seconds);
+    };
+
+    /* the recording itself is mastered quiet, so the slider tops out well above unity */
+    var rainLevel = function(){ return Math.pow(rainIn.value / 100, 1.6) * 3; };
+
+    /* fetch and decode a sound once, then reuse the buffer */
+    var loaded = {};
+    var loadSound = function(url){
+      if (!loaded[url]){
+        loaded[url] = fetch(url)
+          .then(function(r){ return r.arrayBuffer(); })
+          .then(function(data){
+            /* the callback form still works on older safari */
+            return new Promise(function(ok, fail){ actx.decodeAudioData(data, ok, fail); });
+          });
+        loaded[url].catch(function(){ delete loaded[url]; });
+      }
+      return loaded[url];
+    };
+
+    var loadRain = function(){ return loadSound("../team/src/rain.mp3"); };
+
+    var startRain = function(){
+      loadRain().then(function(buf){
+        if (!api.on || rainSrc) return;
+        rainSrc = actx.createBufferSource();
+        rainSrc.buffer = buf;
+        rainSrc.loop = true;
+        rainSrc.connect(rainGain);
+        rainSrc.start();
+        rampTo(rainGain, rainLevel(), 2.5);
+      }).catch(function(){});
+    };
+
+    /* a real cat (bertie, public domain), looped with a crossfade baked into the file */
+    var startPurr = function(){
+      if (!actx || purrSrc) return;
+      loadSound("../team/src/purr.mp3").then(function(buf){
+        if (!api.on || !purrIn.checked || purrSrc) return;
+        purrSrc = actx.createBufferSource();
+        purrSrc.buffer = buf;
+        purrSrc.loop = true;
+        purrSrc.connect(purrGain);
+        purrSrc.start();
+        rampTo(purrGain, 0.22, 1.5);
+      }).catch(function(){});
+    };
+
+    var stopSource = function(which){
+      var src = which === "rain" ? rainSrc : purrSrc;
+      if (!src) return;
+      rampTo(which === "rain" ? rainGain : purrGain, 0, 0.8);
+      setTimeout(function(){ try{ src.stop(); }catch(e){} }, 900);
+      if (which === "rain") rainSrc = null; else purrSrc = null;
+    };
+
+    /* ----- a lofi beat, played live: jazzy sevenths, a lazy swung kit, bass and vinyl crackle ----- */
+
+    var musicIn = document.getElementById("cozy-lofi");
+    var musicGain = null, musicBus = null, noiseBuf = null, crackleSrc = null;
+    var musicOn = false, musicTimer = 0, nextNoteTime = 0, step = 0;
+
+    var BPM = 72;
+    var STEP = 60 / BPM / 4;
+    /* dm9, g13, cmaj9, am9: the bass note, then the voicing on top */
+    var CHORDS = [
+      [38, [53, 57, 60, 64]],
+      [43, [53, 59, 64, 69]],
+      [36, [52, 55, 59, 62]],
+      [45, [55, 60, 64, 71]]
+    ];
+
+    var musicLevel = function(){ return Math.pow(musicIn.value / 100, 1.4) * 2.4; };
+    var hz = function(m){ return 440 * Math.pow(2, (m - 69) / 12); };
+
+    var ensureMusic = function(){
+      if (musicGain) return;
+      musicGain = actx.createGain();
+      musicGain.gain.value = 0;
+      var tone = actx.createBiquadFilter();
+      tone.type = "lowpass";
+      tone.frequency.value = 2400;
+      tone.Q.value = 0.4;
+      musicBus = actx.createGain();
+      musicBus.connect(tone);
+      tone.connect(musicGain);
+      musicGain.connect(actx.destination);
+
+      noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate);
+      var nd = noiseBuf.getChannelData(0);
+      for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    };
+
+    var keys = function(m, t, dur, vel){
+      var f = hz(m);
+      var env = actx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(vel, t + 0.02);
+      env.gain.exponentialRampToValueAtTime(vel * 0.35, t + 0.7);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.5);
+      env.connect(musicBus);
+
+      [[ "sine", 1, 0, 1 ], [ "triangle", 1, 4, 0.28 ], [ "sine", 2, 0, 0.18 ]].forEach(function(o){
+        var osc = actx.createOscillator();
+        var g = actx.createGain();
+        osc.type = o[0];
+        osc.frequency.value = f * o[1];
+        osc.detune.value = o[2];
+        g.gain.value = o[3];
+        osc.connect(g); g.connect(env);
+        osc.start(t); osc.stop(t + dur + 0.6);
+      });
+    };
+
+    var bass = function(m, t, dur){
+      var osc = actx.createOscillator();
+      var env = actx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = hz(m);
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.5, t + 0.02);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(env); env.connect(musicBus);
+      osc.start(t); osc.stop(t + dur + 0.05);
+    };
+
+    var kick = function(t){
+      var osc = actx.createOscillator();
+      var env = actx.createGain();
+      osc.frequency.setValueAtTime(115, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.13);
+      env.gain.setValueAtTime(0.85, t);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+      osc.connect(env); env.connect(musicBus);
+      osc.start(t); osc.stop(t + 0.4);
+    };
+
+    var hiss = function(t, type, freq, q, level, len){
+      var src = actx.createBufferSource();
+      var filt = actx.createBiquadFilter();
+      var env = actx.createGain();
+      src.buffer = noiseBuf;
+      filt.type = type; filt.frequency.value = freq; filt.Q.value = q;
+      env.gain.setValueAtTime(level, t);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      src.connect(filt); filt.connect(env); env.connect(musicBus);
+      src.start(t, Math.random() * 0.5); src.stop(t + len + 0.02);
+    };
+
+    var snare = function(t){ hiss(t, "bandpass", 1700, 0.7, 0.32, 0.2); };
+    var hat = function(t, accent){ hiss(t, "highpass", 7200, 0.5, accent ? 0.07 : 0.045, 0.05); };
+
+    var playStep = function(s, t){
+      var inBar = s % 16;
+      var chord = CHORDS[Math.floor(s / 16) % CHORDS.length];
+
+      /* swing: the offbeat eighths land late */
+      if (inBar % 4 === 2) t += STEP * 0.32;
+
+      if (inBar === 0 || inBar === 7 || inBar === 10) kick(t);
+      if (inBar === 4 || inBar === 12) snare(t);
+      if (inBar % 2 === 0) hat(t, inBar % 4 === 0);
+
+      if (inBar === 0){
+        chord[1].forEach(function(m, i){ keys(m, t + i * 0.012, STEP * 14, 0.07); });
+        bass(chord[0], t, STEP * 6);
+      }
+      if (inBar === 10){
+        chord[1].forEach(function(m){ keys(m, t, STEP * 5, 0.035); });
+        bass(chord[0] + 12, t, STEP * 3);
+      }
+      if (inBar === 14) bass(chord[0] + 7, t, STEP * 2);
+
+      /* now and then a lazy melody note from the chord, an octave up */
+      if ((inBar === 6 || inBar === 9 || inBar === 13) && Math.random() < 0.35){
+        var pick = chord[1][Math.floor(Math.random() * chord[1].length)] + 12;
+        keys(pick, t, STEP * 3, 0.045);
+      }
+    };
+
+    var scheduleMusic = function(){
+      /* look further ahead when the tab is hidden, since timers get throttled there */
+      var ahead = document.hidden ? 1.5 : 0.15;
+      while (nextNoteTime < actx.currentTime + ahead){
+        playStep(step, nextNoteTime);
+        nextNoteTime += STEP;
+        step++;
+      }
+    };
+
+    var makeCrackle = function(){
+      var sr = actx.sampleRate, n = sr * 4;
+      var buf = actx.createBuffer(1, n, sr);
+      var d = buf.getChannelData(0);
+      var lp = 0, pop = 0;
+      for (var i = 0; i < n; i++){
+        lp += (Math.random() * 2 - 1 - lp) * 0.08;
+        if (Math.random() < 0.00025) pop = (Math.random() * 0.6 + 0.2) * (Math.random() < 0.5 ? -1 : 1);
+        d[i] = lp * 0.25 + pop;
+        pop *= 0.82;
+      }
+      return buf;
+    };
+
+    var startMusic = function(){
+      if (!actx || musicOn) return;
+      ensureMusic();
+      musicOn = true;
+      step = 0;
+      nextNoteTime = actx.currentTime + 0.1;
+      scheduleMusic();
+      musicTimer = setInterval(scheduleMusic, 25);
+
+      crackleSrc = actx.createBufferSource();
+      crackleSrc.buffer = makeCrackle();
+      crackleSrc.loop = true;
+      var cg = actx.createGain();
+      cg.gain.value = 0.35;
+      crackleSrc.connect(cg); cg.connect(musicGain);
+      crackleSrc.start();
+
+      rampTo(musicGain, musicLevel(), 2);
+    };
+
+    var stopMusic = function(){
+      if (!musicOn) return;
+      musicOn = false;
+      clearInterval(musicTimer);
+      rampTo(musicGain, 0, 0.8);
+      var c = crackleSrc;
+      crackleSrc = null;
+      setTimeout(function(){ try{ c.stop(); }catch(e){} }, 900);
+    };
+
+    musicIn.addEventListener("input", function(){
+      if (!musicOn) return;
+      if (musicIn.value == 0) rampTo(musicGain, 0, 0.15);
+      else rampTo(musicGain, musicLevel(), 0.15);
+    });
+
+    rainIn.addEventListener("input", function(){
+      if (actx && rainSrc) rampTo(rainGain, rainLevel(), 0.15);
+    });
+
+    purrIn.addEventListener("change", function(){
+      if (!api.on) return;
+      if (purrIn.checked) startPurr(); else stopSource("purr");
+    });
+
+    panel.querySelector(".cozy-exit").addEventListener("click", function(){ api.leave(); });
+
+    /* ----- the weather outside, for wherever the viewer's clock says they are ----- */
+
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    /* fahrenheit only for a us english browser that is also sitting in an american timezone */
+    var fahrenheit = /-US$/i.test(navigator.language || "") && /^(America|Pacific\/Honolulu)/.test(tz);
+    var place = null, weather = null, weatherTimer = null;
+
+    var WORDS = {
+      0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "overcast",
+      45: "foggy", 48: "foggy", 51: "light drizzle", 53: "drizzle", 55: "heavy drizzle",
+      56: "freezing drizzle", 57: "freezing drizzle", 61: "light rain", 63: "rain", 65: "heavy rain",
+      66: "freezing rain", 67: "freezing rain", 71: "light snow", 73: "snow", 75: "heavy snow",
+      77: "snow grains", 80: "rain showers", 81: "rain showers", 82: "heavy showers",
+      85: "snow showers", 86: "snow showers", 95: "thunderstorm", 96: "thunderstorm", 97: "thunderstorm", 99: "thunderstorm"
+    };
+
+    var findPlace = function(){
+      if (place) return Promise.resolve(place);
+      if (tz.indexOf("/") === -1) return Promise.reject(new Error("no city in timezone"));
+      var city = tz.split("/").pop().replace(/_/g, " ");
+      return fetch("https://geocoding-api.open-meteo.com/v1/search?count=10&format=json&name=" + encodeURIComponent(city))
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          var hits = (data && data.results) || [];
+          var hit = hits.filter(function(h){ return h.timezone === tz; })[0];
+          if (!hit) throw new Error("timezone city not found");
+          place = { name: hit.name, lat: hit.latitude, lon: hit.longitude };
+          return place;
+        });
+    };
+
+    var loadWeather = function(){
+      findPlace().then(function(p){
+        return fetch("https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code,is_day,cloud_cover,wind_speed_10m&timezone=auto"
+          + "&latitude=" + p.lat + "&longitude=" + p.lon + (fahrenheit ? "&temperature_unit=fahrenheit" : ""));
+      }).then(function(r){ return r.json(); }).then(function(data){
+        var c = data.current;
+        weather = { code: c.weather_code, temp: c.temperature_2m, isDay: !!c.is_day, cloud: c.cloud_cover, wind: c.wind_speed_10m };
+        wxEl.textContent = place.name + ", " + Math.round(weather.temp) + "°" + (fahrenheit ? "F" : "C") + ", " + (WORDS[weather.code] || "out there");
+        frame.setAttribute("aria-label", "the view outside: " + wxEl.textContent);
+        buildScene();
+      }).catch(function(){
+        if (!weather) wxEl.textContent = "can't see outside right now";
+      });
+    };
+
+    /* ----- the scene in the window ----- */
+
+    var W = 0, H = 0, dpr = 1;
+    var stars = [], buildings = [], clouds = [], drops = [], flakes = [], beads = [];
+    var flash = 0, nextFlash = 0, raf = 0, slowTimer = 0, last = 0;
+
+    var rand = function(a, b){ return a + Math.random() * (b - a); };
+
+    var kind = function(){
+      var c = weather ? weather.code : 0;
+      if (c >= 95) return "storm";
+      if (c >= 71 && c <= 77 || c === 85 || c === 86) return "snow";
+      if (c >= 51 && c <= 67 || c >= 80 && c <= 82) return "rain";
+      if (c === 45 || c === 48) return "fog";
+      return "dry";
+    };
+
+    var intensity = function(){
+      var c = weather ? weather.code : 0;
+      if ([55, 65, 67, 75, 82, 86, 97, 99].indexOf(c) !== -1) return 1;
+      if ([51, 56, 61, 66, 71, 80, 85].indexOf(c) !== -1) return 0.45;
+      return 0.7;
+    };
+
+    var sizeCanvas = function(){
+      var r = canvas.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    var buildScene = function(){
+      if (!W) return;
+      stars = [];
+      for (var i = 0; i < 70; i++) stars.push({ x: rand(0, W), y: rand(0, H * 0.7), r: rand(0.4, 1.3), p: rand(0, 6.28) });
+
+      buildings = [];
+      var x = -6;
+      while (x < W + 6){
+        var w = rand(22, 46), h = rand(H * 0.12, H * 0.34);
+        var lit = [];
+        for (var wy = 8; wy < h - 6; wy += 11)
+          for (var wx = 5; wx < w - 6; wx += 9)
+            if (Math.random() < 0.3) lit.push([wx, wy]);
+        buildings.push({ x: x, w: w, h: h, roof: Math.random() < 0.3, lit: lit });
+        x += w + rand(1, 5);
+      }
+
+      var cover = weather ? weather.cloud : 15;
+      clouds = [];
+      for (var c = 0; c < Math.round(cover / 100 * 8); c++)
+        clouds.push({ x: rand(-60, W), y: rand(H * 0.04, H * 0.42), s: rand(0.6, 1.3), v: rand(3, 9) });
+
+      var k = kind(), amount = intensity();
+      drops = []; flakes = []; beads = [];
+      if (k === "rain" || k === "storm"){
+        for (var d = 0; d < Math.round(160 * amount); d++) drops.push({ x: rand(0, W), y: rand(0, H), l: rand(8, 16), v: rand(420, 620) });
+        for (var b = 0; b < 16; b++) beads.push({ x: rand(0, W), y: rand(0, H), r: rand(1.2, 2.8), v: Math.random() < 0.3 ? rand(4, 14) : 0 });
+      }
+      if (k === "snow")
+        for (var f = 0; f < Math.round(130 * amount); f++) flakes.push({ x: rand(0, W), y: rand(0, H), r: rand(0.8, 2.2), v: rand(18, 40), p: rand(0, 6.28) });
+    };
+
+    /* sky colours through the day, keyed by local hour */
+    var SKY = [
+      [0, [7, 11, 31], [20, 26, 58]], [5, [11, 16, 48], [31, 35, 80]], [6.5, [58, 55, 112], [229, 154, 115]],
+      [8, [95, 147, 204], [185, 214, 238]], [16, [90, 143, 201], [195, 219, 239]], [18, [61, 52, 102], [239, 156, 106]],
+      [19.5, [20, 25, 56], [44, 42, 85]], [24, [7, 11, 31], [20, 26, 58]]
+    ];
+
+    var mix = function(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    var rgb = function(c, alpha){ return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + (alpha == null ? 1 : alpha) + ")"; };
+
+    var skyAt = function(hour){
+      for (var i = 0; i < SKY.length - 1; i++){
+        var a = SKY[i], b = SKY[i + 1];
+        if (hour >= a[0] && hour <= b[0]){
+          var t = (hour - a[0]) / (b[0] - a[0]);
+          return [mix(a[1], b[1], t), mix(a[2], b[2], t)];
+        }
+      }
+      return [SKY[0][1], SKY[0][2]];
+    };
+
+    var greyed = function(c, amount){
+      var g = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) * 0.85;
+      return mix(c, [g, g, g * 1.04], amount);
+    };
+
+    var draw = function(now){
+      var dt = Math.min(0.05, (now - last) / 1000 || 0);
+      last = now;
+
+      var d = new Date();
+      var hour = d.getHours() + d.getMinutes() / 60;
+      var night = weather ? !weather.isDay : (hour < 6.5 || hour > 19);
+      var k = kind();
+      var cover = (weather ? weather.cloud : 15) / 100;
+      var dull = Math.min(0.85, cover * 0.55 + (k === "dry" ? 0 : 0.3));
+
+      var sky = skyAt(hour);
+      var top = greyed(sky[0], dull), bottom = greyed(sky[1], dull);
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, rgb(top));
+      g.addColorStop(1, rgb(bottom));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      /* stars and the moon or sun, if the clouds allow it */
+      if (night && cover < 0.8){
+        stars.forEach(function(s){
+          var tw = reduce ? 0.7 : 0.55 + 0.45 * Math.sin(now / 900 + s.p);
+          ctx.fillStyle = "rgba(255,248,230," + (tw * (1 - cover)) + ")";
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+        });
+      }
+      if (cover < 0.85){
+        var arc = night ? ((hour + 6) % 24) / 12 : (hour - 6) / 12;
+        arc = Math.min(1, Math.max(0, arc));
+        var bx = W * (0.15 + 0.7 * arc), by = H * (0.5 - Math.sin(arc * Math.PI) * 0.36);
+        var halo = ctx.createRadialGradient(bx, by, 2, bx, by, 34);
+        halo.addColorStop(0, night ? "rgba(255,244,214,.35)" : "rgba(255,236,170,.55)");
+        halo.addColorStop(1, "rgba(255,240,200,0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(bx, by, 34, 0, 6.283); ctx.fill();
+        ctx.fillStyle = night ? "rgba(246,238,214," + (1 - cover * 0.8) + ")" : "rgba(255,238,180," + (1 - cover * 0.8) + ")";
+        ctx.beginPath(); ctx.arc(bx, by, night ? 9 : 11, 0, 6.283); ctx.fill();
+      }
+
+      /* clouds drift with the wind */
+      var windPush = 0.6 + (weather ? weather.wind : 5) / 12;
+      var cloudCol = night ? [58, 63, 85] : (k === "dry" ? [250, 250, 252] : [150, 156, 168]);
+      clouds.forEach(function(c){
+        if (!reduce) c.x += c.v * windPush * dt;
+        if (c.x > W + 70) c.x = -90;
+        ctx.fillStyle = rgb(cloudCol, night ? 0.75 : 0.82);
+        [[0, 0, 18], [16, -7, 15], [32, 0, 16], [15, 5, 15]].forEach(function(p){
+          ctx.beginPath(); ctx.arc(c.x + p[0] * c.s, c.y + p[1] * c.s, p[2] * c.s, 0, 6.283); ctx.fill();
+        });
+      });
+
+      /* a heavy sky closes into one grey ceiling instead of separate puffs */
+      if (cover > 0.55){
+        var ceil = ctx.createLinearGradient(0, 0, 0, H * 0.75);
+        var a = Math.min(0.85, (cover - 0.55) * 1.9);
+        ceil.addColorStop(0, rgb(cloudCol, a));
+        ceil.addColorStop(1, rgb(cloudCol, 0));
+        ctx.fillStyle = ceil;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      /* rooftops, with a few windows still lit at night */
+      var cityCol = mix(bottom, [8, 7, 14], night ? 0.85 : 0.6);
+      buildings.forEach(function(b){
+        var y = H - b.h;
+        ctx.fillStyle = rgb(cityCol);
+        ctx.fillRect(b.x, y, b.w, b.h);
+        if (b.roof){
+          ctx.beginPath(); ctx.moveTo(b.x - 2, y); ctx.lineTo(b.x + b.w / 2, y - 10); ctx.lineTo(b.x + b.w + 2, y); ctx.fill();
+        }
+        if (night){
+          ctx.fillStyle = "rgba(255,204,122,.85)";
+          b.lit.forEach(function(l){ ctx.fillRect(b.x + l[0], y + l[1], 4, 5); });
+        }
+      });
+
+      if (k === "fog"){
+        var fog = ctx.createLinearGradient(0, H * 0.2, 0, H);
+        fog.addColorStop(0, "rgba(205,205,215,.15)");
+        fog.addColorStop(1, "rgba(205,205,215,.55)");
+        ctx.fillStyle = fog;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      /* rain falls at a slant set by the wind; snow sways */
+      var slant = Math.min(0.35, (weather ? weather.wind : 5) / 80);
+      if (drops.length){
+        ctx.strokeStyle = night ? "rgba(190,205,230,.35)" : "rgba(225,232,245,.5)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        drops.forEach(function(p){
+          if (!reduce){
+            p.y += p.v * dt; p.x += p.v * slant * dt;
+            if (p.y > H){ p.y = -p.l; p.x = rand(-20, W); }
+            if (p.x > W) p.x -= W;
+          }
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.l * slant, p.y - p.l);
+        });
+        ctx.stroke();
+      }
+      flakes.forEach(function(f){
+        if (!reduce){
+          f.y += f.v * dt; f.x += Math.sin(now / 1100 + f.p) * 12 * dt;
+          if (f.y > H){ f.y = -4; f.x = rand(0, W); }
+        }
+        ctx.fillStyle = "rgba(250,250,255,.85)";
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      });
+
+      /* drops sitting on the glass, a few sliding down */
+      beads.forEach(function(b){
+        if (!reduce && b.v){
+          b.y += b.v * dt;
+          if (b.y > H + 4){ b.y = -4; b.x = rand(0, W); }
+        }
+        ctx.fillStyle = "rgba(220,230,245,.22)";
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,.5)";
+        ctx.beginPath(); ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.35, b.r * 0.35, 0, 6.283); ctx.fill();
+      });
+
+      /* thunder: the odd white flash */
+      if (k === "storm" && !reduce){
+        if (now > nextFlash){ flash = 1; nextFlash = now + rand(6000, 15000); }
+        if (flash > 0){
+          ctx.fillStyle = "rgba(235,240,255," + flash * 0.55 + ")";
+          ctx.fillRect(0, 0, W, H);
+          flash = Math.max(0, flash - dt * 3.2);
+        }
+      }
+    };
+
+    var loop = function(now){
+      draw(now);
+      raf = requestAnimationFrame(loop);
+    };
+
+    var startScene = function(){
+      sizeCanvas();
+      buildScene();
+      cancelAnimationFrame(raf);
+      clearInterval(slowTimer);
+      if (reduce){
+        draw(performance.now());
+        slowTimer = setInterval(function(){ draw(performance.now()); }, 30000);
+      } else {
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
+    };
+
+    var stopScene = function(){
+      cancelAnimationFrame(raf);
+      clearInterval(slowTimer);
+      raf = 0;
+    };
+
+    var tickClock = function(){
+      timeEl.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    };
+    var clockTimer = 0;
+
+    window.addEventListener("resize", function(){ if (api.on){ sizeCanvas(); buildScene(); } });
+    document.addEventListener("visibilitychange", function(){
+      if (!api.on) return;
+      if (document.hidden) stopScene(); else startScene();
+    });
+
+    /* ----- in and out ----- */
+
+    api.enter = function(previousTheme){
+      if (api.on) return;
+      api.on = true;
+      before = previousTheme;
+
+      paintTheme("dark");
+      /* a reload should come back to the theme they actually picked, not the forced dark */
+      try{ localStorage.setItem("ldc-theme", before); }catch(e){}
+      root.classList.add("cozy");
+      themeLabel.textContent = "cozy";
+      themeBtn.setAttribute("aria-label", "leave cozy mode");
+
+      win.hidden = false;
+      panel.hidden = false;
+      if (!reduce){ win.classList.remove("show"); void win.offsetWidth; win.classList.add("show"); }
+
+      tickClock();
+      clockTimer = setInterval(tickClock, 1000);
+      startScene();
+      loadWeather();
+      weatherTimer = setInterval(loadWeather, 15 * 60 * 1000);
+
+      if (ensureAudio()){
+        if (actx.resume) actx.resume();
+        startRain();
+        startMusic();
+        if (purrIn.checked) startPurr();
+      }
+    };
+
+    api.leave = function(){
+      if (!api.on) return;
+      api.on = false;
+
+      stopSource("rain");
+      stopSource("purr");
+      stopMusic();
+      stopScene();
+      clearInterval(clockTimer);
+      clearInterval(weatherTimer);
+
+      win.hidden = true;
+      panel.hidden = true;
+      root.classList.remove("cozy");
+      paintTheme(before);
+      try{ localStorage.setItem("ldc-theme", before); }catch(e){}
+      themeBtn.focus();
+    };
+
+    return api;
+  })();
 
   /* live call timer, same math as the timer page */
   var el = document.getElementById("timer");
