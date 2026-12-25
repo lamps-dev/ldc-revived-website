@@ -951,11 +951,15 @@ footer a:hover{border-color:var(--ink)}
         </div>
         <div class="log-row">
           <dt>group chat</dt>
-          <dd>dead for <strong id="gc-dead" data-start="1787998260">...</strong>, ever since school came back the week the call before this one started. messages still land in there, just in bursts, with long quiet stretches in between.</dd>
+          <dd>mostly alive for now, ever since the new people joined on <span class="local-time" data-at="1797626545" data-fmt="date">...</span>. before that it was dead for <strong class="old-timer" data-start="1787998260" data-end="1797626520">...</strong>, from the week school came back.</dd>
         </div>
         <div class="log-row">
           <dt class="local-time" data-at="1797620400" data-fmt="date">...</dt>
           <dd>a proper burst: active from somewhere between <span class="local-time" data-at="1797620400">...</span> and <span class="local-time" data-at="1797624000">...</span> all the way to <span class="local-time" data-at="1797631200">...</span>.</dd>
+        </div>
+        <div class="log-row">
+          <dt class="local-time" data-at="1798142400" data-fmt="date">...</dt>
+          <dd>a christmas miracle: the group chat really got going for a bit, from <span class="local-time" data-at="1798142400">...</span> into december 25. Brett finally fixed his NUC as a christmas gift to Lamp, and instead of just boringly recording videos, it played music too.</dd>
         </div>
       </dl>
     </div>
@@ -1000,11 +1004,11 @@ footer a:hover{border-color:var(--ink)}
         <div class="top">
           <span class="name">Brett</span>
           <span class="alias">beet</span>
-          <span class="job">used to record</span>
-          <span class="status">nuc never fixed</span>
+          <span class="job">recording again</span>
+          <span class="status">nuc finally fixed</span>
           <span class="speaknow"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg> speaking</span>
         </div>
-        <p class="blurb">recorded almost the entire thing for a long stretch. if there is older footage of LDC Revived, odds are Brett had the capture running, recording to his NAS from his <a href="https://en.wikipedia.org/wiki/Next_Unit_of_Computing" target="_blank" rel="noopener">NUC</a>. then the NUC lost its power supply right before school started, kept crashing after that, and he never ended up fixing it.</p>
+        <p class="blurb">recorded almost the entire thing for a long stretch. if there is older footage of LDC Revived, odds are Brett had the capture running, recording to his NAS from his <a href="https://en.wikipedia.org/wiki/Next_Unit_of_Computing" target="_blank" rel="noopener">NUC</a>. then the NUC lost its power supply right before school started, and kept crashing after that. it stayed broken until december 24, when he finally fixed it as a christmas gift to Lamp. now it plays music too, instead of just boringly recording.</p>
         <div class="chips">
           <span class="chip">recording</span>
           <span class="chip">the archive</span>
@@ -2014,20 +2018,9 @@ var CLIPS = {"brett":{"dur":12.59,"peaks":[1.0,0.702,0.648,0.525,0.478,0.0,0.458
     return kept.map(function(u){ return u[0] + u[1]; }).join(" ");
   }
 
-  /* the gc died when the call before this one started, so it keeps its own clock across restarts */
-  var gcEl = document.getElementById("gc-dead");
-  var gcStart = gcEl && gcEl.dataset.start
-    ? new Date(Number(gcEl.dataset.start) * 1000)
-    : start;
-
   function tick(){
     var now = new Date();
     el.textContent = now < start ? "not started yet" : fmt(start, now);
-    if (gcEl){
-      gcEl.textContent = now < gcStart
-        ? "no time at all"
-        : fmt(gcStart, now).replace(/ \d+s$/, "");
-    }
   }
   tick();
   setInterval(tick, 1000);
