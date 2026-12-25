@@ -951,7 +951,7 @@ footer a:hover{border-color:var(--ink)}
         </div>
         <div class="log-row">
           <dt>group chat</dt>
-          <dd>dead for <strong id="gc-dead" data-start="1787998260">...</strong>, ever since school came back the week the call before this one started. messages still land in there, just in bursts, with long quiet stretches in between.</dd>
+          <dd>mostly alive for now, ever since the new people joined on <span class="local-time" data-at="1797626545" data-fmt="date">...</span>. before that it was dead for <strong class="old-timer" data-start="1787998260" data-end="1797626520">...</strong>, from the week school came back.</dd>
         </div>
         <div class="log-row">
           <dt class="local-time" data-at="1797620400" data-fmt="date">...</dt>
@@ -959,7 +959,7 @@ footer a:hover{border-color:var(--ink)}
         </div>
         <div class="log-row">
           <dt class="local-time" data-at="1798142400" data-fmt="date">...</dt>
-          <dd>a christmas miracle: the group chat came back to life for a bit, from <span class="local-time" data-at="1798142400">...</span> into december 25. Brett finally fixed his NUC as a christmas gift to Lamp, and instead of just boringly recording videos, it played music too.</dd>
+          <dd>a christmas miracle: the group chat really got going for a bit, from <span class="local-time" data-at="1798142400">...</span> into december 25. Brett finally fixed his NUC as a christmas gift to Lamp, and instead of just boringly recording videos, it played music too.</dd>
         </div>
       </dl>
     </div>
@@ -2018,20 +2018,9 @@ var CLIPS = {"brett":{"dur":12.59,"peaks":[1.0,0.702,0.648,0.525,0.478,0.0,0.458
     return kept.map(function(u){ return u[0] + u[1]; }).join(" ");
   }
 
-  /* the gc died when the call before this one started, so it keeps its own clock across restarts */
-  var gcEl = document.getElementById("gc-dead");
-  var gcStart = gcEl && gcEl.dataset.start
-    ? new Date(Number(gcEl.dataset.start) * 1000)
-    : start;
-
   function tick(){
     var now = new Date();
     el.textContent = now < start ? "not started yet" : fmt(start, now);
-    if (gcEl){
-      gcEl.textContent = now < gcStart
-        ? "no time at all"
-        : fmt(gcStart, now).replace(/ \d+s$/, "");
-    }
   }
   tick();
   setInterval(tick, 1000);
